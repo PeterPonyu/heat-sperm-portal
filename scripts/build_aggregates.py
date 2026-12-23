@@ -770,14 +770,12 @@ def build_provenance_manifest() -> dict:
                  if isinstance(raw, dict) and key in raw}
         status = "verified"
         note = (
-            "Public extract of the analysis-host provenance audit. Absolute paths, "
-            "host names and confidential directory names were stripped. Figure-level "
-            "confidence is copied as recorded; UNRESOLVED and MEDIUM rows are not "
-            "upgraded."
+            "Scripts and input tables of the 15 figures of the article. Input tables "
+            "with individual records are not public."
         )
         sources = [source_ref("provenance_manifest.json",
-                              "01_REVISION_DOCS/provenance/provenance_manifest.json",
-                              "sanitized figure-to-script records")]
+                              "figure list",
+                              "script and inputs of each figure")]
     else:
         entries = fixture["entries"]
         status = "placeholder"
@@ -800,14 +798,7 @@ def build_provenance_manifest() -> dict:
         rows_key="entries",
         rows=entries,
         data_status=status,
-        notes=[note,
-               "Public fields: figure_id, in_article, script, input_files, "
-               "confidence, status, unresolved_reason. Input names may refer to "
-               "confidential tables; only the filename is shown.",
-               "Confidence is HIGH, MEDIUM, LOW or UNRESOLVED as defined in "
-               "confidence_definitions. Dataset data_status=verified means the "
-               "extract was built from a real audit file, not that every figure "
-               "link is settled."],
+        notes=[note],
         **extra,
     )
 

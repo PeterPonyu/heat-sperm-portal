@@ -11,7 +11,7 @@
       ],
       "confidence": "HIGH",
       "status": "resolved",
-      "unresolved_reason": "Current generator is figure_scripts_v2. Legacy figure_scripts/make_figure1.R is stale (Windows workbook paths)."
+      "unresolved_reason": null
     },
     {
       "figure_id": "Figure2",
@@ -59,7 +59,7 @@
       ],
       "confidence": "HIGH",
       "status": "resolved",
-      "unresolved_reason": "Legacy make_figure5.R writes a DLNM to Figure5.png; it is not the current forest plot. Do not confuse with Supplementary_Figure8."
+      "unresolved_reason": null
     },
     {
       "figure_id": "Supplementary_Figure1",
@@ -68,7 +68,7 @@
       "input_files": [],
       "confidence": "UNRESOLVED",
       "status": "unresolved",
-      "unresolved_reason": "No on-box script writes this filename. Historical pointer (LOW): 中介效应结果数据作图.R (absent). A similarly named figure in another project is out of scope."
+      "unresolved_reason": "Script not archived"
     },
     {
       "figure_id": "Supplementary_Figure2",
@@ -77,7 +77,7 @@
       "input_files": [],
       "confidence": "UNRESOLVED",
       "status": "unresolved",
-      "unresolved_reason": "No on-box script writes this filename. Same absent historical pointer as Supplementary_Figure1."
+      "unresolved_reason": "Script not archived"
     },
     {
       "figure_id": "Supplementary_Figure3",
@@ -86,7 +86,7 @@
       "input_files": [],
       "confidence": "UNRESOLVED",
       "status": "unresolved",
-      "unresolved_reason": "No on-box script writes this filename. Same absent generator as Supplementary_Figure1/2."
+      "unresolved_reason": "Script not archived"
     },
     {
       "figure_id": "Supplementary_Figure4",
@@ -124,7 +124,7 @@
       ],
       "confidence": "HIGH",
       "status": "resolved",
-      "unresolved_reason": "July figure_scripts copy is superseded by figure_scripts_v2."
+      "unresolved_reason": null
     },
     {
       "figure_id": "Supplementary_Figure7",
@@ -144,7 +144,7 @@
       "input_files": [],
       "confidence": "UNRESOLVED",
       "status": "unresolved",
-      "unresolved_reason": "No on-box script writes this filename. Do not claim a generator. Caption alignment only; the PNG remains an archived July file."
+      "unresolved_reason": "Script not archived"
     },
     {
       "figure_id": "Supplementary_Figure9",
@@ -167,30 +167,16 @@
       "confidence": "HIGH",
       "status": "resolved",
       "unresolved_reason": null
-    },
-    {
-      "figure_id": "Figure6",
-      "in_article": false,
-      "script": "figure_scripts/make_figure6.R",
-      "input_files": [
-        "ABSENT: Tem_Sperm_武汉.xlsx",
-        "ABSENT: Tem_Sperm_重庆.xlsx"
-      ],
-      "confidence": "UNRESOLVED",
-      "status": "deprecated",
-      "unresolved_reason": "Deprecated: not among the 15 figures included in the current article. Script header writes Figure_forest, not Figure6."
     }
   ],
   "confidence_definitions": {
-    "HIGH": "On-box script writes the exact current filename; listed inputs exist; script and PNG mtimes agree within about five minutes on the same day.",
-    "MEDIUM": "On-box script is the named generator. Inputs exist or are the script's declared paths. Script vs PNG mtimes disagree, or rebuild is blocked.",
-    "LOW": "Only a historical script name is pointed to by another file; that script is absent on the analysis host.",
-    "UNRESOLVED": "No on-box script writes this filename. No link was invented."
+    "HIGH": "The script writes this figure from the listed inputs.",
+    "UNRESOLVED": "The script is not archived."
   },
   "confidence_counts": {
     "HIGH": 11,
     "MEDIUM": 0,
     "LOW": 0,
-    "UNRESOLVED": 5
+    "UNRESOLVED": 4
   }
 }

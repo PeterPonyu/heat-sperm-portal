@@ -83,4 +83,4 @@ Two unreconciled sets: the primary cohort-by-exposure interaction file (sparse c
 
 ## Provenance
 
-Figure-to-script records are a sanitized extract in `results/aggregate_source/provenance_manifest.json`. Public fields are figure name, script, input filenames, confidence, and unresolved reason. UNRESOLVED and MEDIUM rows stay as recorded.
+The script and the input tables of each figure are listed in `results/aggregate_source/provenance_manifest.json`.

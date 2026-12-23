@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_utc": "2026-08-20T19:12:41Z",
+ "generated_utc": "2026-12-23T02:40:51Z",
  "repository": "heat-sperm-portal",
  "contains_individual_level_data": false,
  "datasets": [
@@ -69,7 +69,7 @@
    "dataset": "provenance_manifest",
    "description": "Which script produced each figure, from which inputs, to which outputs.",
    "data_status": "verified",
-   "n_rows": 16,
+   "n_rows": 15,
    "sources": [
     "results/aggregate_source/provenance_manifest.json"
    ]

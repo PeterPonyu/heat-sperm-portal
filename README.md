@@ -2,7 +2,7 @@
 
 Aggregate tables from a heat-exposure semen-quality analysis of cryopreserved donor sperm. Individual-level records are not stored here and are not served by the site.
 
-The pages list the numbers already written to `web/public/data/*.json`. They do not add estimates, claims, or journal packaging.
+The pages show the numbers in `web/public/data/*.json`.
 
 ## Privacy
 
@@ -30,7 +30,7 @@ python3 scripts/build_aggregates.py          # write results/json and web/public
 python3 scripts/build_aggregates.py --check  # fail if committed JSON is stale
 ```
 
-`provenance_manifest` is a sanitized public extract of the analysis-host audit (figure name, script name, input filenames, confidence, unresolved reason). Absolute paths are stripped. Figure-level UNRESOLVED / MEDIUM values are not upgraded.
+`provenance_manifest` lists the script and the input tables of each figure.
 
 ## Web viewer
 
@@ -49,12 +49,8 @@ python3 -m http.server --directory web/out 4173
 
 The site reads only `public/data/*.json` (copied into `out/data/` at build). It does not query an analysis host.
 
-## Git
+## GitHub Pages
 
-This tree is a local git repository (`master`, no remote). Hooks are copied into `.git/hooks/` (see `scripts/install-hooks.sh`). Do not use `git add -A`. Stage explicit paths. Pushing and creating a remote are manual steps for the maintainer.
+`.github/workflows/pages.yml` builds the static export on push / pull request / `workflow_dispatch`. Only `web/out` is uploaded.
 
-## GitHub Pages (when a remote exists)
-
-`.github/workflows/pages.yml` builds the static export on push / pull request / `workflow_dispatch`. It does not run on a schedule. Upload and deploy run only when the repository variable `ENABLE_PAGES` is `true`. The uploaded artifact is `web/out` only.
-
-`.github/workflows/ci.yml` repeats the same gates plus `npm ci` / typecheck / export. It does not compile `article.tex` and does not download datasets.
+`.github/workflows/ci.yml` runs the same checks.

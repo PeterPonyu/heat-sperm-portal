@@ -10,7 +10,7 @@ const NAV = [
   { href: "/exposure/", label: "Exposure–response" },
   { href: "/interaction/", label: "Interaction" },
   { href: "/sensitivity/", label: "Sensitivity" },
-  { href: "/provenance/", label: "Provenance" },
+  { href: "/provenance/", label: "Figures" },
 ];
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
