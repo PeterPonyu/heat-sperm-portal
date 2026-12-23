@@ -1,8 +1,9 @@
-# Heat-exposure / cryopreserved donor-sperm aggregate tables
+# Heat and donor sperm
 
-Aggregate tables from a heat-exposure semen-quality analysis of cryopreserved donor sperm. Individual-level records are not stored here and are not served by the site.
+Group statistics from a study of heat and the quality of donor sperm in Wuhan and Chongqing, and the pages that show them:
+<https://peterponyu.github.io/heat-sperm-portal/>. Records of single donors are neither in this repository nor on the site.
 
-The pages show the numbers in `web/public/data/*.json`.
+The pages show the numbers in `web/public/data/*.json` and no others. Research of Zeyu Fu, not yet published; the pages ask search engines not to index them.
 
 ## Privacy
 
@@ -12,16 +13,18 @@ Do not add `spermdata/`, workbooks, or donor-linked CSVs. `scripts/check-no-pii.
 
 ## Layout
 
-| Path | Role |
+| Path | What it holds |
 | --- | --- |
 | `results/aggregate_source/` | Grouped summaries and model output copied from the analysis host |
-| `results/json/` | Canonical aggregate JSON |
-| `web/public/data/` | Same JSON, served by the static site |
+| `results/json/` | The aggregate JSON files |
+| `web/public/data/` | The same files, shown and served by the site |
 | `scripts/build_aggregates.py` | Rebuilds JSON from `results/aggregate_source/` |
 | `scripts/remote_summarise.py` | Host-side reducer (run where the individual records are kept) |
 | `analysis/ANALYSIS_CONTRACT.md` | Outcome, window, exposure, and model contract |
 | `schema/README.md` | JSON envelope |
-| `web/` | Next.js static-export viewer |
+| `web/src/` | Styles, script, fonts, icon and preview picture of the site |
+| `scripts/build_site.py` | Writes the pages to `web/out/` |
+| `scripts/check_site.py` | Checks the written pages: links, `noindex`, and that every number stands in the JSON files |
 
 ## Rebuild aggregates
 
@@ -32,25 +35,24 @@ python3 scripts/build_aggregates.py --check  # fail if committed JSON is stale
 
 `provenance_manifest` lists the script and the input tables of each figure.
 
-## Web viewer
+## Rebuild the site
+
+Only Python 3 is needed; there is nothing to install.
 
 ```bash
-cd web
-npm ci
-npm run typecheck
-npm run build          # writes web/out (static export)
+python3 scripts/build_site.py                      # writes web/out
+python3 scripts/check_site.py
+python3 -m http.server --directory web/out 4173    # look at it on http://localhost:4173
 ```
 
-`npm run dev` serves the App Router locally. Production viewing uses the export:
+`SITE_BASE_PATH=/heat-sperm-portal` sets the path under which the site is served; only the page for unknown addresses needs it.
 
-```bash
-python3 -m http.server --directory web/out 4173
-```
+The first page draws its chart from numbers written into the page. Without JavaScript every page still shows all its numbers.
 
-The site reads only `public/data/*.json` (copied into `out/data/` at build). It does not query an analysis host.
+The typefaces are subsets of Inria Sans and Inria Serif under the names Day Sans and Day Serif; licence in `web/src/fonts/LICENSE.txt`.
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` builds the static export on push / pull request / `workflow_dispatch`. Only `web/out` is uploaded.
+`.github/workflows/pages.yml` runs the checks, writes the pages and, when the repository variable `ENABLE_PAGES` is `true`, publishes `web/out`.
 
 `.github/workflows/ci.yml` runs the same checks.

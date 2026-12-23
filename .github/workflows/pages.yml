@@ -1,4 +1,4 @@
-name: Build static export
+name: Build and publish the pages
 
 on:
   push:
@@ -7,9 +7,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
-# No schedule. Artifact is the Next.js static export of aggregate JSON only.
-# Dataset downloads are forbidden. Deploy is fail-closed: it runs only when
-# the repository variable ENABLE_PAGES is the string "true". Unset means skip.
+# The pages are plain HTML written by scripts/build_site.py from the aggregate JSON files.
+# No schedule and no download of data. The pages are published only when the
+# repository variable ENABLE_PAGES is the string "true".
 
 permissions:
   contents: read
@@ -31,32 +31,17 @@ jobs:
       - name: No dataset download
         run: scripts/check-no-download.sh
 
-      - name: Privacy gate (working tree)
+      - name: Privacy check (working tree)
         run: scripts/check-no-pii.sh --worktree
 
-      - name: Locked numbers
+      - name: Numbers of the article
         run: python3 scripts/check-locked-numbers.py
 
       - name: Source hashes
         run: python3 scripts/check-source-hashes.py
 
-      - name: Aggregate JSON not stale
+      - name: Aggregate JSON is up to date
         run: python3 scripts/build_aggregates.py --check
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-
-      - name: Install
-        working-directory: web
-        run: npm ci
-
-      - name: Typecheck
-        working-directory: web
-        run: npm run typecheck
 
       - name: Pages base path
         id: base
@@ -68,13 +53,14 @@ jobs:
             echo "path=/${name}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Static export
-        working-directory: web
+      - name: Build the pages
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
-        run: npm run build
+          SITE_BASE_PATH: ${{ steps.base.outputs.path }}
+        run: |
+          python3 scripts/build_site.py
+          python3 scripts/check_site.py
 
-      - name: Confirm export is aggregate-only
+      - name: Only aggregates in the pages
         run: |
           if find web/out \( -iname '*harmonized*' -o -iname 'donor_exposure*' -o -iname 'xiamen_exposure*' -o -iname '*.xlsx' -o -iname '*.xls' \) | grep -q .; then
             echo "blocked: donor-named or spreadsheet files in web/out"

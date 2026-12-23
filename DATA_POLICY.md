@@ -31,7 +31,7 @@ Every dataset carries `data_status`: `verified` (built from a real aggregate fil
 
 ## Site and CI
 
-The GitHub Pages workflow builds `web/` with `output: 'export'` and may upload only `web/out`. That tree is HTML plus the same aggregate JSON already in `web/public/data/`. It must not contain donor tables.
+The GitHub Pages workflow writes the pages with `scripts/build_site.py` and may upload only `web/out`. That tree is HTML plus the same aggregate JSON already in `web/public/data/`. It must not contain donor tables.
 
 The commit hook is copied into `.git/hooks/pre-commit` (`scripts/install-hooks.sh`). This repository does not set `core.hooksPath`.
 
