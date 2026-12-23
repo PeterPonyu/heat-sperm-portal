@@ -18,7 +18,7 @@ Do not add `spermdata/`, workbooks, or donor-linked CSVs. `scripts/check-no-pii.
 | `results/json/` | Canonical aggregate JSON |
 | `web/public/data/` | Same JSON, served by the static site |
 | `scripts/build_aggregates.py` | Rebuilds JSON from `results/aggregate_source/` |
-| `scripts/remote_summarise.py` | Host-side reducer (run where the confidential tables live) |
+| `scripts/remote_summarise.py` | Host-side reducer (run where the individual records are kept) |
 | `analysis/ANALYSIS_CONTRACT.md` | Outcome, window, exposure, and model contract |
 | `schema/README.md` | JSON envelope |
 | `web/` | Next.js static-export viewer |
