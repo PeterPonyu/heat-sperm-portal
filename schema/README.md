@@ -1,6 +1,6 @@
-# Aggregate JSON envelope
+# Format of the aggregate JSON files
 
-Files in `results/json/` and `web/public/data/` share one envelope. The site renders these files only.
+Files in `results/json/` and `web/public/data/` share one format.
 
 ```json
 {
@@ -28,6 +28,6 @@ Files in `results/json/` and `web/public/data/` share one envelope. The site ren
 
 `manifest.json` is the index. It repeats `data_status` and `n_rows` per file and sets `contains_individual_level_data` to `false`.
 
-`data_status` is `verified` only when the builder read a real aggregate source. `placeholder` means the payload is a fixture. For `provenance_manifest`, verified means the extract exists; figure-level `confidence` may still be MEDIUM or UNRESOLVED.
+`data_status` is `verified` for files built from an aggregate source and `placeholder` for fixtures.
 
 Rebuild with `python3 scripts/build_aggregates.py`. `--check` compares a fresh build to `results/json/` (ignoring `generated_utc`).

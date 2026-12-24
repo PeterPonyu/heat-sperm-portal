@@ -709,16 +709,14 @@ def build_sensitivity() -> dict:
             **outcome_meta(entry["outcome"]),
             **exposure_meta(entry["expo"]),
             **window_meta(entry["window"]),
-            "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+            "variant": "earlier sample (full harmonised table)",
             "beta_sd": num(entry["beta"], 4),
             "se_sd": num(entry["se"], 4),
             "p_value": num(entry["p"]),
             "q_value": num(entry["q"]),
             "n": as_int(entry["n"]),
             "n_donors": as_int(entry["ndonor"]),
-            "model_id": MODELS.id_for(("Cluster-robust OLS on the earlier, non-canonical harmonised "
-                      "table; retained to show how much the result depends on the "
-                      "analysis sample definition.")),
+            "model_id": MODELS.id_for("Cluster-robust OLS on the earlier harmonised table."),
             "source": "results/aggregate_source/exposure_response_results_fdr.csv",
         })
 
@@ -727,7 +725,7 @@ def build_sensitivity() -> dict:
         dataset="sensitivity",
         description=("Sensitivity analyses: alternative heat definitions, pollutant "
                      "and covariate adjustment, pandemic-year exclusion, and the "
-                     "superseded analysis sample."),
+                     "earlier analysis sample."),
         sources=[
             source_ref("sensitivity_heatwave_definitions.csv",
                        "分析输出/sensitivity_heatwave_definitions.csv", "model output"),
@@ -770,8 +768,8 @@ def build_provenance_manifest() -> dict:
                  if isinstance(raw, dict) and key in raw}
         status = "verified"
         note = (
-            "Scripts and input tables of the 15 figures of the article. Input tables "
-            "with individual records are not public."
+            "Scripts and input tables of the 15 figures. Tables with donor records "
+            "are not public."
         )
         sources = [source_ref("provenance_manifest.json",
                               "figure list",
@@ -779,12 +777,7 @@ def build_provenance_manifest() -> dict:
     else:
         entries = fixture["entries"]
         status = "placeholder"
-        note = ("PLACEHOLDER. The upstream manifest "
-                "01_REVISION_DOCS/provenance/provenance_manifest.json did not exist "
-                "when this dataset was built. These entries carry the target field "
-                "shape only; figure_id values are real, every path, mtime and status "
-                "is a placeholder. Drop the real file into "
-                "results/aggregate_source/provenance_manifest.json and rebuild.")
+        note = "Placeholder with the format of the file."
         sources = [{"file": "fixtures/provenance_manifest.fixture.json",
                     "upstream_origin": "none — fixture written by hand",
                     "kind": "placeholder", "sha256": sha256(

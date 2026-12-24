@@ -1,8 +1,8 @@
 {
  "_fixture": true,
- "_purpose": "Placeholder standing in for 01_REVISION_DOCS/provenance/provenance_manifest.json until that file exists. Field names and types are the contract; the values are not results.",
+ "_purpose": "Example of the format of provenance_manifest.json.",
  "_field_contract": {
-  "figure_id": "string, figure identifier as used in the manuscript",
+  "figure_id": "string, figure identifier",
   "panel_letters": "array of strings, panel tags within the figure",
   "script_path": "string, absolute or repository-relative path of the script that produced the figure",
   "input_data_paths": "array of strings, files the script read",

@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
-"""Aggregate-only summariser, run WHERE the confidential tables live.
+"""Grouped statistics of the analysis tables.
 
-This script is the single sanctioned bridge between the confidential analysis
-tables and this repository. It reads the donor-linked exposure table in place
-and emits nothing but grouped statistics: counts, distinct-key counts, medians
-and quartiles. No row, no key, no free-text field is written out.
-
-It is intended to be run on the machine that holds the data, with its stdout
-captured into `results/aggregate_source/`:
+The script runs on the analysis host and writes counts, medians and quartiles.
+Its output belongs in `results/aggregate_source/`:
 
     python3 scripts/remote_summarise.py \
         --exposure-table /path/to/donor-linked-exposure-table.csv \
@@ -19,10 +14,7 @@ captured into `results/aggregate_source/`:
         --weather-table  /path/to/weather_daily.csv \
         --what weather > results/aggregate_source/weather_aggregate.json
 
-The donor key column name is a required argument and is deliberately not
-hard-coded here, so that this file contains no confidential schema literals.
-Minimum group size is enforced: any group with fewer than --min-cell rows is
-dropped rather than summarised.
+Groups with fewer than --min-cell rows are omitted.
 """
 from __future__ import annotations
 

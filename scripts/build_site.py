@@ -78,18 +78,18 @@ UNIT_LEVEL = {**UNIT, "percentage points": "% of sperm"}
 HEAT = {
     "anyhw3": (
         "Heatwave, 35 °C or more",
-        "At least 3 days in a row with a daily maximum of 35 °C or more",
-        "Samples with such a heatwave in the period, compared with samples without",
+        "At least 3 consecutive days with a daily maximum of 35 °C or more",
+        "Samples with a heatwave in the period, compared with samples without",
     ),
     "hwp95": (
-        "Heatwave by local standard",
-        "At least 3 days in a row at or above the 95th percentile of the warm season",
-        "Samples with such a heatwave in the period, compared with samples without",
+        "Heatwave, local threshold",
+        "At least 3 consecutive days at or above the 95th percentile of the warm season",
+        "Samples with a heatwave in the period, compared with samples without",
     ),
     "tmax": (
-        "Each 1 °C warmer",
+        "Temperature, per 1 °C",
         "Mean of the daily maximum temperature in the period",
-        "Change for every 1 °C more in the period",
+        "Change per 1 °C",
     ),
 }
 HEAT_DAYS = {
@@ -98,9 +98,9 @@ HEAT_DAYS = {
     "ht35": "Days at 35 °C or more",
     "htp90": "Days at or above the 90th percentile of the warm season",
     "htp95": "Days at or above the 95th percentile of the warm season",
-    "hw2": "Heatwave days, 2 or more in a row at 35 °C or more",
-    "hw3": "Heatwave days, 3 or more in a row at 35 °C or more",
-    "hw4": "Heatwave days, 4 or more in a row at 35 °C or more",
+    "hw2": "Heatwave days, 2 or more consecutive days at 35 °C or more",
+    "hw3": "Heatwave days, 3 or more consecutive days at 35 °C or more",
+    "hw4": "Heatwave days, 4 or more consecutive days at 35 °C or more",
 }
 WINDOWS = ["w70_90", "w15_69", "w0_9", "w0_90"]
 WINDOW = {
@@ -174,13 +174,13 @@ def label(row) -> str:
 
 PAGES = [
     ("exposure/", "Estimates"),
-    ("interaction/", "City by city"),
-    ("sensitivity/", "Other definitions"),
+    ("interaction/", "City comparison"),
+    ("sensitivity/", "Sensitivity"),
     ("cohort/", "Cities and weather"),
     ("baseline/", "Semen measures"),
     ("provenance/", "Figures"),
 ]
-NAME = "Heat and donor sperm"
+NAME = "Heat and semen quality"
 
 
 def frame(path: str, title: str, description: str, body: str, absolute: bool = False) -> str:
@@ -230,7 +230,7 @@ def frame(path: str, title: str, description: str, body: str, absolute: bool = F
 {body}
 </main>
 <footer class="foot"><div class="wide">
-<p>Unpublished research of <a href="https://peterponyu.github.io/">Zeyu Fu</a>. These pages hold group statistics only. Records of single donors stay on the computer where they were analysed (<a href="{REPO}/blob/master/DATA_POLICY.md">data policy</a>).</p>
+<p><a href="https://peterponyu.github.io/">Zeyu Fu</a>. Aggregate statistics only (<a href="{REPO}/blob/master/DATA_POLICY.md">data policy</a>).</p>
 <ul><li><a href="{REPO}">Code and tables on GitHub</a></li><li><a href="{up}data/manifest.json">List of data files (JSON)</a></li><li><a href="{REPO}/tree/site-2026-12">Earlier version of this site</a></li></ul>
 </div></footer>
 <script src="{up}assets/site.js" defer></script>
@@ -482,13 +482,13 @@ def page_home() -> str:
     climate = "".join(
         f'<section class="clim"><h3>{city(c)} <span>{co[c]["weather_record_start"][:4]}–{co[c]["weather_record_end"][:4]}, {count(co[c]["weather_days_observed"])} days of weather</span></h3>'
         f'<div class="two">{months(c)}{hot_table(c)}</div>'
-        f'<p>The 90 days before a sample had a mean daily maximum of {plain(tm[c]["median"], 2)} °C (median of the samples; the middle half lies between {plain(tm[c]["p25"], 2)} and {plain(tm[c]["p75"], 2)} °C).</p></section>'
+        f'<p>Mean daily maximum in the 90 days before a sample: median {plain(tm[c]["median"], 2)} °C, interquartile range {plain(tm[c]["p25"], 2)} to {plain(tm[c]["p75"], 2)} °C.</p></section>'
         for c in CITIES
     )
     body = f"""
 <div class="intro">
-<div><h1>Heat in the 90 days before a sperm donation</h1>
-<p class="lead">Donor semen from Wuhan and Chongqing, measured before freezing and after thawing, set against the daily maximum temperature of the 90 days before each sample. In these days its sperm were formed.</p></div>
+<div><h1>Heat exposure and donor semen quality</h1>
+<p class="lead">Semen quality before freezing and after thawing, in relation to the daily maximum temperature during spermatogenesis, the 90 days before each sample. Samples from sperm donors in Wuhan and Chongqing.</p></div>
 {who_table}
 </div>
 <section class="lab-bench" aria-labelledby="chart-title">
@@ -500,37 +500,37 @@ def page_home() -> str:
 <h2 id="chart-title">{MEASURES[m][1]}</h2>
 <p class="sub" id="chart-sub">{HEAT[h][2]}, in standard deviations (SD).</p>
 {chart(m, h)}
-<figcaption>Each box spans the days in which heat was counted and the 95 % interval; the line in it is the estimate. Below zero means less with more heat. <span class="key sig">Filled</span> boxes have a q value below 0.05, <span class="key">open</span> ones do not; q is corrected for all 156 estimates. Points are percentage points. <span id="sd-note">{sd_note(m)}</span> <span class="phone">{"; ".join(f"{WINDOW[w][0].replace(' before', '')}: {WINDOW[w][1][0].lower() + WINDOW[w][1][1:]}" for w in WINDOWS[:3])}.</span></figcaption>
+<figcaption>Boxes show the period and the 95 % interval; the line is the estimate. Values below zero: lower with more heat. <span class="key sig">Filled</span> q value below 0.05, <span class="key">open</span> 0.05 or above, corrected over all 156 estimates. Points are percentage points. <span id="sd-note">{sd_note(m)}</span> <span class="phone">{"; ".join(f"{WINDOW[w][0].replace(' before', '')}: {WINDOW[w][1][0].lower() + WINDOW[w][1][1:]}" for w in WINDOWS[:3])}.</span></figcaption>
 <p class="vh" aria-live="polite" id="say"></p>
 </figure>
 </div>
-<details class="nums" open><summary>The numbers of this chart</summary>{scroller(number_table(m, h), "The numbers of this chart")}</details>
+<details class="nums" open><summary>Values of the chart</summary>{scroller(number_table(m, h), "Values of the chart")}</details>
 </section>
 
-<section class="read"><h2>What lies behind an estimate</h2><div class="cols2">
-<div><h3>One estimate, one regression</h3><p>There are 13 pairs of city and semen measure, 4 periods and 3 ways to count heat: 156 estimates, of which {sig} have a q value below 0.05. <a href="exposure/">All 156 are on one page.</a></p></div>
-<div><h3>What is accounted for</h3><p>Donor age, days of abstinence, season and calendar year. Several samples of one donor are treated as belonging together. The q values are corrected with the Benjamini–Hochberg method.</p></div>
-<div><h3>Limits</h3><p>These are associations and do not show that heat is the cause. Temperature is that of the city, not of the single donor, and the two cities were studied in different years.</p></div>
-<div><h3>Some estimates depend on the years counted</h3><p>Without 2020 and 2021 the estimate for survival after a heatwave in Chongqing (0–90 days) changes from {fixed(before)} to {fixed(after)} SD. <a href="sensitivity/">More such checks</a></p></div>
+<section class="read"><h2>Method</h2><div class="cols2">
+<div><h3>Regressions</h3><p>One linear regression for each of 13 pairs of city and semen measure, 4 periods and 3 measures of heat: 156 estimates, of which {sig} have a q value below 0.05. <a href="exposure/">All estimates</a></p></div>
+<div><h3>Adjustment</h3><p>The regressions are adjusted for donor age, days of abstinence, season and calendar year. Standard errors are clustered by donor. The q values follow the Benjamini–Hochberg method.</p></div>
+<div><h3>Interpretation</h3><p>The estimates describe associations. Temperature is measured for the city, and the two cities were studied in different years.</p></div>
+<div><h3>Sensitivity analyses</h3><p>452 further estimates use other years, temperature thresholds, samples or covariates. Without 2020 and 2021, the estimate for survival after a heatwave in Chongqing (0–90 days) is {fixed(after)} instead of {fixed(before)} SD. <a href="sensitivity/">All sensitivity analyses</a></p></div>
 </div></section>
 
-<section class="weather"><h2>How hot it was</h2>
-<p class="wide-text">Daily maximum temperature by month: the column reaches from the 10th to the 90th percentile, the line in it is the mean. The colour is the temperature.</p>
+<section class="weather"><h2>Temperature in Wuhan and Chongqing</h2>
+<p class="wide-text">Daily maximum temperature by month. Columns: 10th to 90th percentile. Line: mean. Colour: temperature.</p>
 <div class="climates">{climate}</div>
-<p><a href="cohort/">Four cities, donors and samples by year</a></p></section>
+<p><a href="cohort/">Cities, samples and weather</a></p></section>
 
-<section class="more"><h2>The other pages</h2>
+<section class="more"><h2>Contents</h2>
 <dl>
-<div><dt><a href="exposure/">Estimates</a></dt><dd>156 estimates side by side, and a table that can be filtered.</dd></div>
-<div><dt><a href="interaction/">City by city</a></dt><dd>Whether hot days go with the same change in Wuhan and in Chongqing: 25 tests.</dd></div>
-<div><dt><a href="sensitivity/">Other definitions</a></dt><dd>452 further estimates: other temperature limits, air pollution, humidity, the years without 2020–2021, an earlier sample.</dd></div>
+<div><dt><a href="exposure/">Estimates</a></dt><dd>All 156 estimates, with a table that can be filtered.</dd></div>
+<div><dt><a href="interaction/">City comparison</a></dt><dd>Change per 10 more hot days in Wuhan and in Chongqing: 25 tests.</dd></div>
+<div><dt><a href="sensitivity/">Sensitivity analyses</a></dt><dd>452 estimates with other years, temperature thresholds, samples and covariates.</dd></div>
 <div><dt><a href="cohort/">Cities and weather</a></dt><dd>Samples, donors, age, abstinence and temperature in Wuhan, Chongqing, Wenzhou and Xiamen.</dd></div>
-<div><dt><a href="baseline/">Semen measures</a></dt><dd>Median, middle half, mean and standard deviation of every measure in both cities.</dd></div>
-<div><dt><a href="provenance/">Figures</a></dt><dd>The 15 figures of the article with their scripts and input tables.</dd></div>
+<div><dt><a href="baseline/">Semen measures</a></dt><dd>Median, interquartile range, mean and standard deviation in both cities.</dd></div>
+<div><dt><a href="provenance/">Figures</a></dt><dd>Scripts and input tables of the 15 figures.</dd></div>
 </dl></section>
 <script type="application/json" id="chart-data">{chart_data()}</script>
 """
-    return frame("", "Heat in the 90 days before a sperm donation", "Heat in the 90 days before a donation and the quality of donor sperm in Wuhan and Chongqing: 156 estimates with 95 % intervals, by period.", body)
+    return frame("", "Heat exposure and donor semen quality", "Heat exposure in the 90 days before a sample and donor semen quality in Wuhan and Chongqing: 156 estimates with 95 % intervals, by period.", body)
 
 
 def ci(b, lo, hi, scale, filled, k="") -> str:
@@ -597,16 +597,16 @@ def page_exposure() -> str:
     heads = ["Measure and city", "Heat", "Days", "Estimate, SD", "SE", "95 % interval, SD", "In units of the measure", "P", "q", "Samples", "Donors"]
     sig = sum(r["fdr_significant"] for r in response["rows"])
     body = f"""
-<div class="title"><h1>156 estimates side by side</h1>
-<p class="lead">Thirteen pairs of city and semen measure, four periods before the sample, three ways to count heat. Each number is the change in standard deviations (SD) of the measure; the box is its 95 % interval, the upright line is zero. Bold numbers and filled boxes have a q value below 0.05: {sig} of 156.</p></div>
+<div class="title"><h1>Estimates</h1>
+<p class="lead">Change of each semen measure in standard deviations (SD), for 13 pairs of city and measure, four periods before the sample and three measures of heat. Boxes: 95 % interval. Upright line: zero. Bold numbers and filled boxes: q value below 0.05 ({sig} of 156).</p></div>
 {"".join(blocks)}
-<section><h2>The same estimates with P, q and numbers of samples</h2>
-<p class="wide-text">Linear regression of each measure, put on one scale within its city; the standard errors allow for several samples of one donor. The regressions take account of donor age, days of abstinence, season and calendar year. The q values are corrected with the Benjamini–Hochberg method over all 156 tests, not within one city or measure. Points are percentage points.</p>
+<section><h2>Table of all estimates</h2>
+<p class="wide-text">Linear regressions of each measure, standardised within its city, with standard errors clustered by donor and adjusted for donor age, days of abstinence, season and calendar year. The q values are corrected over all 156 tests (Benjamini–Hochberg). Points are percentage points.</p>
 {filters}
 <div class="scroll" role="region" aria-label="All 156 estimates" tabindex="0"><table class="t full" id="all"><thead><tr>{"".join(f'<th scope="col"{" class=num" if i > 2 else ""}>{t}</th>' for i, t in enumerate(heads))}</tr></thead><tbody>{"".join(full)}</tbody></table></div>
-<p class="file"><a href="../data/exposure_response.json">These estimates as JSON</a></p></section>
+<p class="file"><a href="../data/exposure_response.json">Data of this page (JSON)</a></p></section>
 """
-    return frame("exposure/", "156 estimates of heat and semen quality", "Heat before the sample and eight semen measures in Wuhan and Chongqing: 156 estimates with 95 % intervals, P and q values, samples and donors.", body)
+    return frame("exposure/", "Estimates", "Heat exposure before the sample and eight semen measures in Wuhan and Chongqing: 156 estimates with 95 % intervals, P and q values, samples and donors.", body)
 
 
 LIMITS = [("ht35_w0_90", "35 °C or more"), ("ht32_w0_90", "32 °C or more"), ("ht30_w0_90", "30 °C or more")]
@@ -633,40 +633,40 @@ def page_interaction() -> str:
                 f'<td class="num a4">{fixed(r["beta_interaction_sd"])}</td><td class="num a5">{fixed(r["ci_low_interaction"])} to {fixed(r["ci_high_interaction"])}</td><td class="num a6">{pval(r["p_interaction"])}</td></tr>'
             )
         blocks.append(
-            f'<section><h2>Days at {limit}</h2><table class="t pairs"><caption class="vh">Change for every 10 more days at {limit}, in standard deviations</caption>'
+            f'<section><h2>Days at {limit}</h2><table class="t pairs"><caption class="vh">Change per 10 more days at {limit}, in standard deviations</caption>'
             f'<thead><tr><th scope="col">Semen measure</th><th scope="col" class="num">{city("Wuhan")}</th><th scope="col" class="num">{city("Chongqing")}</th><th scope="col" class="g">{axis(scale, 2)}</th>'
             f'<th scope="col" class="num">Difference</th><th scope="col" class="num">95 % interval</th><th scope="col" class="num">P</th></tr></thead><tbody>{"".join(body)}</tbody></table></section>'
         )
     body = f"""
-<div class="title"><h1>Do hot days go with the same change in both cities?</h1>
-<p class="lead">The change in each semen measure for every 10 more hot days in the 90 days before the sample, in standard deviations (SD), estimated in {count(n.pop())} samples of {count(donors.pop())} donors. The difference is Wuhan minus Chongqing. Bold rows: the two cities differ with P below 0.05.</p></div>
+<div class="title"><h1>Comparison of Wuhan and Chongqing</h1>
+<p class="lead">Change of each semen measure per 10 more hot days in the 90 days before the sample, in standard deviations (SD), from {count(n.pop())} samples of {count(donors.pop())} donors. Difference: Wuhan minus Chongqing. Bold rows: P below 0.05 for the difference.</p></div>
 {"".join(blocks)}
-<section><h2>A first test of sperm concentration</h2>
-<p class="wide-text">One more test asked whether the number of hot days goes with sperm concentration differently in the two cities. The difference was {fixed(first["beta_interaction_sd"])} SD (P {pval(first["p_interaction"])}). Its table gives no interval, no temperature limit and no number of samples. Sample and scale differ from those of the 24 tests above, so the numbers cannot be compared directly.</p>
-<p class="wide-text">All tests are linear regressions on the samples of both cities together, with standard errors that allow for several samples of one donor.</p>
-<p class="file"><a href="../data/interaction_tests.json">These tests as JSON</a></p></section>
+<section><h2>Sperm concentration</h2>
+<p class="wide-text">A further test with another sample and scale gives a difference of {fixed(first["beta_interaction_sd"])} SD for sperm concentration (P {pval(first["p_interaction"])}).</p>
+<p class="wide-text">All tests are linear regressions on the pooled samples of both cities, with standard errors clustered by donor.</p>
+<p class="file"><a href="../data/interaction_tests.json">Data of this page (JSON)</a></p></section>
 """
-    return frame("interaction/", "Wuhan and Chongqing compared", "Whether 10 more hot days before the sample go with the same change in eight semen measures in Wuhan and in Chongqing: 25 tests.", body)
+    return frame("interaction/", "Comparison of Wuhan and Chongqing", "Change of eight semen measures per 10 more hot days before the sample in Wuhan and in Chongqing: 25 tests.", body)
 
 
 # (family, title, text, column key, column names, what the variant column says)
 VERDICT = {
-    "Association retained after pollutant adjustment": "association kept",
-    "Association attenuated after pollutant adjustment": "association weaker",
-    "No association in the unadjusted model": "no association before the adjustment",
-    "Inconclusive: air-quality subset too small": "too few samples with air data",
+    "Association retained after pollutant adjustment": "association retained",
+    "Association attenuated after pollutant adjustment": "association attenuated",
+    "No association in the unadjusted model": "no association without adjustment",
+    "Inconclusive: air-quality subset too small": "too few samples with air-quality data",
     "Mixed": "mixed",
 }
 FAMILIES = [
-    ("pandemic_exclusion", "Without the pandemic years", "Chongqing, heatwave of 35 °C or more. The same regression for all years, without 2020 and 2021, and for 2022 alone, the hottest year. Some regressions for 2022 alone could not be computed and are missing."),
-    ("pollutant_adjustment", "Air pollution taken into account", "Air quality added to the regression, for the samples with air-quality data."),
-    ("humidity_adjustment", "Humidity taken into account", "Relative humidity added to the regression. 70–90 days before the sample; change for every 1 °C more. The table gives no standard error."),
-    ("covariate_adjustment", "Body-mass index and education taken into account", "Body-mass index and education added to the regression, Chongqing. The table gives no standard error."),
-    ("threshold_variant", "Other temperature limits", "Hot days counted from other limits. Change for every day more."),
-    ("duration_variant", "Heatwaves of other lengths", "Heatwave days counted from 2, 3 or 4 hot days in a row: change for every day more. The last column compares samples with and without a heatwave by the local standard."),
-    ("analysis_sample_variant", "An earlier sample", "The regressions on an earlier version of the table of samples, kept to show how much the estimates depend on the choice of samples. Only here are q values given."),
+    ("pandemic_exclusion", "Exclusion of years", "Chongqing, heatwave of 35 °C or more. All years, without 2020 and 2021, and 2022 alone, the hottest year. Dash: not computed."),
+    ("pollutant_adjustment", "Adjustment for air pollution", "Air quality added to the regression, for samples with air-quality data."),
+    ("humidity_adjustment", "Adjustment for humidity", "Relative humidity added to the regression, 70–90 days before the sample. Estimates without standard errors."),
+    ("covariate_adjustment", "Adjustment for body-mass index and education", "Body-mass index and education added to the regression, Chongqing. Estimates without standard errors."),
+    ("threshold_variant", "Temperature thresholds", "Number of hot days with other thresholds."),
+    ("duration_variant", "Duration of heatwaves", "Heatwave days with a minimum of 2, 3 or 4 consecutive hot days. Last column: samples with and without a heatwave, local threshold."),
+    ("analysis_sample_variant", "Alternative sample", "The regressions with an earlier selection of samples, with q values."),
 ]
-CONTRAST = {"exposed vs unexposed": "with or without", "per +1 degrees Celsius": tie("per 1 °C more"), "per +1 day": "per day more"}
+CONTRAST = {"exposed vs unexposed": "with or without", "per +1 degrees Celsius": tie("per 1 °C"), "per +1 day": "per day"}
 
 
 def round_scale(rows) -> tuple:
@@ -697,7 +697,7 @@ def page_sensitivity() -> str:
         name = (lambda k: YEARS[k]) if by_year else (lambda k: HEAT_DAYS[k] if k in HEAT_DAYS else HEAT[k][0])
         contrast = {col(r): CONTRAST[r["exposure_contrast"]] for r in mine}
         # Counts of days share one scale within a table; every other column has its own.
-        alike = lambda k: "days" if contrast[k] == "per day more" else "years" if by_year else k
+        alike = lambda k: "days" if contrast[k] == "per day" else "years" if by_year else k
         scale = {k: round_scale([r for r in mine if alike(col(r)) == alike(k)]) for k in cols}
         keys = sorted({(r["cohort"], r["outcome"], r["window"]) for r in mine}, key=lambda k: (WINDOWS.index(k[2]) if by_year else 0, list(CITY_CLASS).index(k[0]), CHART_MEASURES.index(k[1]), WINDOWS.index(k[2])))
         if by_year:
@@ -732,15 +732,15 @@ def page_sensitivity() -> str:
     sources = lambda m, w, v: next(r["beta_sd"] for r in rows if r["family"] == "pandemic_exclusion" and (r["outcome"], r["window"], r["variant"]) == (m, w, v))
     v = ("all years 2020-2024", "excluding 2020-2021")
     body = f"""
-<div class="title"><h1>Do the estimates hold when something is changed?</h1>
-<p class="lead">452 further estimates: other years, other limits, other samples, and air pollution, humidity, body-mass index or education added. The answer differs. Without 2020 and 2021 the estimate for survival after a heatwave in the 90 days before the sample changes from {fixed(sources("survival_post", "w0_90", v[0]))} to {fixed(sources("survival_post", "w0_90", v[1]))} SD, the one for non-progressive motility only from {fixed(sources("np_post", "w0_90", v[0]))} to {fixed(sources("np_post", "w0_90", v[1]))} SD.</p>
-<p>All numbers are changes in standard deviations (SD). The box reaches one standard error (SE) to each side of the estimate; the upright line is zero. The scale stands above each column. These estimates are not part of the 156 on the <a href="../exposure/">page of estimates</a>.</p></div>
+<div class="title"><h1>Sensitivity analyses</h1>
+<p class="lead">452 estimates with other years, temperature thresholds or samples, or with air pollution, humidity, body-mass index or education added to the regression. Without 2020 and 2021, the estimate for survival after a heatwave in the 90 days before the sample is {fixed(sources("survival_post", "w0_90", v[1]))} instead of {fixed(sources("survival_post", "w0_90", v[0]))} SD, and for non-progressive motility {fixed(sources("np_post", "w0_90", v[1]))} instead of {fixed(sources("np_post", "w0_90", v[0]))} SD.</p>
+<p>Changes in standard deviations (SD). Boxes: one standard error (SE) to each side of the estimate. Upright line: zero. Each column has its own scale. The main analysis is on the page <a href="../exposure/">Estimates</a>.</p></div>
 <form class="filters" data-for="other"><label>City <select name="city"><option value="">All</option>{"".join(f'<option>{c}</option>' for c in ("Wuhan", "Chongqing", "Wenzhou"))}</select></label>
 <label>Semen measure <select name="measure"><option value="">All</option>{"".join(f'<option value="{m}">{MEASURES[m][1]}</option>' for m in CHART_MEASURES)}</select></label><output aria-live="polite"></output></form>
 <div class="fam" id="other">{"".join(sections)}</div>
-<p class="file">Wenzhou is a supplementary city: it is not in the 156 estimates. <a href="../data/sensitivity.json">These estimates as JSON</a></p>
+<p class="file">Wenzhou is a supplementary city. <a href="../data/sensitivity.json">Data of this page (JSON)</a></p>
 """
-    return frame("sensitivity/", "Other years, limits and samples", "452 further estimates of heat and semen quality: without the pandemic years, with air pollution or humidity, with other limits, on an earlier sample.", body)
+    return frame("sensitivity/", "Sensitivity analyses", "452 estimates of heat and semen quality with other years, temperature thresholds, samples and covariates.", body)
 
 
 def thermo(lo, hi, mid) -> str:
@@ -757,11 +757,11 @@ def page_cohort() -> str:
         a, b, m = pick(c, "harmonised"), pick(c, "locked"), pick(c, "confirmatory")
         rows.append([
             city(c["city"]), "main analysis" if c["role"] == "primary" else "supplementary",
-            f'{c["period_start_year"]}–{c["period_end_year"]}' if c["period_start_year"] else "–", f'{c["weather_record_start"]} to {c["weather_record_end"]}', count(c["weather_days_observed"]),
+            f'{c["period_start_year"]}–{c["period_end_year"]}' if c["period_start_year"] else "–", f'<span class="nw">{c["weather_record_start"]}</span> to <span class="nw">{c["weather_record_end"]}</span>', count(c["weather_days_observed"]),
             count(a["n_samples"]) if a else "–", both(b), both(m),
         ])
     overview = table(
-        [("City", ""), ("Part", ""), ("Samples from", ""), ("Weather from", ""), ("Days of weather", "num"), ("All samples", "num"), ("With every measure", "num"), ("In the 156 estimates, up to", "num")],
+        [("City", ""), ("Part", ""), ("Samples from", ""), ("Weather from", ""), ("Days of weather", "num"), ("All samples", "num"), ("With every measure", "num"), ("Main analysis, up to", "num")],
         rows, "cities", '<span class="vh">Cities, periods, samples and donors</span>',
     )
     climate = []
@@ -807,19 +807,19 @@ def page_cohort() -> str:
         "monthly", '<span class="vh">Daily maximum temperature by month</span>',
     )
     body = f"""
-<div class="title"><h1>Four cities, their samples and their weather</h1>
-<p class="lead">Wuhan and Chongqing carry the main analysis. Wenzhou and Xiamen are supplementary; for Xiamen there is weather, but no number of samples. The three counts of samples follow three definitions and are not the same set of records.</p></div>
+<div class="title"><h1>Cities, samples and weather</h1>
+<p class="lead">Wuhan and Chongqing form the main analysis; Wenzhou and Xiamen are supplementary. The table gives weather data only for Xiamen. The three counts of samples follow different definitions.</p></div>
 {scroller(overview, "Cities, periods, samples and donors")}
-<section><h2>Temperature through the year</h2>
-<p class="wide-text">Daily maximum temperature by month: the column reaches from the 10th to the 90th percentile, the line in it is the mean. The colour is the temperature. Below, the hot days of every year.</p>
+<section><h2>Temperature by month</h2>
+<p class="wide-text">Daily maximum temperature. Columns: 10th to 90th percentile. Line: mean. Colour: temperature. Tables: number of hot days by year.</p>
 <div class="climates four">{"".join(climate)}</div>
-<details class="nums"><summary>The monthly values as a table</summary>{monthly}</details></section>
+<details class="nums"><summary>Monthly values</summary>{monthly}</details></section>
 <section><h2>Temperature before the samples</h2>
-<p class="wide-text">Median over the samples, with the middle half in brackets. These values cover all samples, not only those in the 156 estimates.</p>
+<p class="wide-text">Median over all samples, with the interquartile range in brackets.</p>
 {before}</section>
 <section><h2>Samples and donors by year</h2><div class="cols3 years">{"".join(years)}</div></section>
-<section><h2>Age and abstinence</h2><p class="wide-text">Median, with the middle half in brackets.</p>{donors}
-<p class="file"><a href="../data/cohort_summary.json">All numbers of this page as JSON</a></p></section>
+<section><h2>Age and abstinence</h2><p class="wide-text">Median, with the interquartile range in brackets.</p>{donors}
+<p class="file"><a href="../data/cohort_summary.json">Data of this page (JSON)</a></p></section>
 """
     return frame("cohort/", "Cities, samples and weather", "Samples, donors, age, abstinence and daily maximum temperature in Wuhan, Chongqing, Wenzhou and Xiamen, by month and by year.", body)
 
@@ -846,36 +846,35 @@ def page_baseline() -> str:
                     f'<td class="num b4">{plain(r["mean"])}</td><td class="num b5">{plain(r["sd"])}</td></tr>'
                 )
         parts.append(
-            f'<section><h2>{title}</h2><table class="t base"><caption class="vh">{title}: median, middle half, mean and standard deviation</caption><thead><tr><th scope="col">Measure</th><th scope="col">City</th><th scope="col" class="g"><span class="vh">Range</span></th>'
-            f'<th scope="col" class="num">Median</th><th scope="col" class="num">Middle half</th><th scope="col" class="num">Mean</th><th scope="col" class="num">1 SD</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>'
+            f'<section><h2>{title}</h2><table class="t base"><caption class="vh">{title}: median, interquartile range, mean and standard deviation</caption><thead><tr><th scope="col">Measure</th><th scope="col">City</th><th scope="col" class="g"><span class="vh">Range</span></th>'
+            f'<th scope="col" class="num">Median</th><th scope="col" class="num">Interquartile range</th><th scope="col" class="num">Mean</th><th scope="col" class="num">1 SD</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>'
         )
     body = f"""
-<div class="title"><h1>The semen measures in both cities</h1>
-<p class="lead">{count(n["Wuhan"])} samples from Wuhan and {count(n["Chongqing"])} from Chongqing for which every measure is known. The box holds the middle half of the samples, the line in it is the median. One standard deviation (SD) is the unit of the estimates on the other pages.</p></div>
+<div class="title"><h1>Semen measures</h1>
+<p class="lead">{count(n["Wuhan"])} samples from Wuhan and {count(n["Chongqing"])} from Chongqing with complete measures. Boxes: interquartile range. Line: median. One standard deviation (SD) is the unit of the estimates on the other pages.</p></div>
 {"".join(parts)}
-<p class="file"><a href="../data/baseline_table.json">These numbers as JSON</a></p>
+<p class="file"><a href="../data/baseline_table.json">Data of this page (JSON)</a></p>
 """
-    return frame("baseline/", "Semen measures in Wuhan and Chongqing", "Median, middle half, mean and standard deviation of semen volume, sperm count, concentration and motility before freezing and after thawing.", body)
+    return frame("baseline/", "Semen measures in Wuhan and Chongqing", "Median, interquartile range, mean and standard deviation of semen volume, sperm count, concentration and motility before freezing and after thawing.", body)
 
 
 def page_provenance() -> str:
     entries = provenance["entries"]
-    done = sum(x["script"] is not None for x in entries)
     name = lambda f: f.replace("_", " ").replace("Figure", "Figure ").replace("  ", " ").replace("Supplementary Figure ", "Supplementary figure\u00a0")
-    rows = [[name(x["figure_id"]), f'<code>{e(x["script"])}</code>' if x["script"] else e(x["unresolved_reason"]), "<br>".join(f"<code>{e(f)}</code>" for f in x["input_files"]) or "–"] for x in entries]
+    rows = [[name(x["figure_id"]), f'<code>{e(x["script"])}</code>' if x["script"] else "–", "<br>".join(f"<code>{e(f)}</code>" for f in x["input_files"]) or "–"] for x in entries]
     body = f"""
-<div class="title"><h1>The figures of the article and their scripts</h1>
-<p class="lead">For {done} of {len(entries)} figures the script is archived. Input tables with records of single donors are not public.</p></div>
+<div class="title"><h1>Figures and scripts</h1>
+<p class="lead">Scripts and input tables of the {len(entries)} figures. Tables with donor records are not public.</p></div>
 {table([("Figure", ""), ("Script", ""), ("Input tables", "")], rows, "figs", '<span class="vh">Figures, scripts and input tables</span>')}
-<p class="file"><a href="../data/provenance_manifest.json">This list as JSON</a></p>
+<p class="file"><a href="../data/provenance_manifest.json">Data of this page (JSON)</a></p>
 """
-    return frame("provenance/", "Figures and scripts", "The 15 figures of the article on heat and donor sperm, with the script and the input tables of each.", body)
+    return frame("provenance/", "Figures and scripts", "Scripts and input tables of the 15 figures on heat exposure and donor semen quality.", body)
 
 
 def page_missing() -> str:
-    links = "".join(f'<li><a href="{BASE}/{p}">{t}</a></li>' for p, t in [("", "Heat in the 90 days before a sperm donation")] + PAGES)
-    body = f'<div class="title"><h1>This page does not exist</h1><p class="lead">The address may have a typing error. These pages are there:</p></div><ul class="plain">{links}</ul>'
-    return frame("", "Page not found", "This address does not exist on the pages about heat and donor sperm.", body, absolute=True)
+    links = "".join(f'<li><a href="{BASE}/{p}">{t}</a></li>' for p, t in [("", "Heat exposure and donor semen quality")] + PAGES)
+    body = f'<div class="title"><h1>Page not found</h1><p class="lead">There is no page at this address. Contents of this site:</p></div><ul class="plain">{links}</ul>'
+    return frame("", "Page not found", "There is no page at this address on the site about heat exposure and donor semen quality.", body, absolute=True)
 
 
 PAGES_OUT = {

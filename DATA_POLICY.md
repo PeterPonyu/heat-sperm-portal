@@ -1,40 +1,33 @@
 # Data policy
 
-This repository holds **aggregate statistics** from a heat-exposure semen-quality analysis. It may hold grouped counts, model coefficients, and city-level weather summaries. It may not hold donor-level records.
+This repository contains aggregate statistics on heat exposure and semen quality: grouped counts, model estimates and
+weather summaries of cities. Donor-level records stay on the analysis host. They are not part of this repository, its
+workflow artifacts or its website.
 
-## Hard rule
+`scripts/remote_summarise.py` runs on the analysis host and writes grouped statistics (counts, medians, quartiles) without
+rows, keys or free text.
 
-**Donor-level data never leave the analysis host.**
+## Contents
 
-The confidential tables (harmonised sample files, donor-linked exposure tables, clinic workbooks, and any file that can be joined back to a person) stay on the machine where the analysis was run. They are not copied into this repository, not committed, not uploaded as GitHub Actions artifacts, and not included in the static site.
+- Aggregate JSON in `results/json/` and `web/public/data/`
+- Grouped summaries and model output in `results/aggregate_source/`
+- Scripts, format notes and the website
 
-The only sanctioned bridge is `scripts/remote_summarise.py`, which is run **on the analysis host**. It reads the confidential tables in place and writes grouped statistics (counts, medians, quartiles). No row, key, or free-text identifier is emitted.
+Each JSON file states its `data_status`: `verified` (built from an aggregate source) or `placeholder` (format only).
 
-## What this repository may contain
+## Excluded files
 
-- Aggregate JSON under `results/json/` and the copy served at `web/public/data/`
-- Aggregate source tables under `results/aggregate_source/` (model output and grouped summaries already reduced on the host)
-- Build scripts, schema notes, and the static viewer
-
-Every dataset carries `data_status`: `verified` (built from a real aggregate file) or `placeholder` / pending (shape only; not a result).
-
-## What this repository must never contain
-
-- `spermdata/` or any copy of the upstream confidential tree
+- Donor-level tables, clinic workbooks and other files that can be linked to a person
 - Spreadsheets (`*.xlsx`, `*.xls`, `*.xlsm`, `*.xlsb`)
-- `harmonized_donor_samples.csv`, `harmonized_*_clinical.csv`, `donor_exposure*`, `xiamen_exposure*`
-- `data/raw/`, `raw_data/`
-- Single-cell or matrix containers (`.h5ad`, `.h5`, `.loom`, `.rds`, `.RData`)
-- Secrets (`.env`, keys, credentials)
+- `spermdata/`, `data/raw/`, `raw_data/`, `harmonized_donor_samples.csv`, `harmonized_*_clinical.csv`, `donor_exposure*`,
+  `xiamen_exposure*`
+- Single-cell and matrix containers (`.h5ad`, `.h5`, `.loom`, `.rds`, `.RData`)
+- Keys and credentials
 
-`.gitignore` blocks these paths before `git init`. `scripts/check-no-pii.sh` is the commit gate (path, content, and tabular-size rules). A pre-commit hook runs the staged-file scan.
+`.gitignore` excludes these paths. `scripts/check-no-pii.sh` checks paths, contents and table sizes before each commit and in
+the workflow, and stops when it finds one of them.
 
-## Site and CI
+## Website
 
-The GitHub Pages workflow writes the pages with `scripts/build_site.py` and may upload only `web/out`. That tree is HTML plus the same aggregate JSON already in `web/public/data/`. It must not contain donor tables.
-
-The commit hook is copied into `.git/hooks/pre-commit` (`scripts/install-hooks.sh`). This repository does not set `core.hooksPath`.
-
-## If a forbidden file appears
-
-Stop. Do not commit. Do not push. Remove the file from the working tree and the index. See `scripts/check-no-pii.sh` and this document.
+The workflow writes the pages with `scripts/build_site.py` and publishes `web/out`: HTML and the JSON files of
+`web/public/data/`.

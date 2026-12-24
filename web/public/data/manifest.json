@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_utc": "2026-12-23T02:40:51Z",
+ "generated_utc": "2026-12-24T02:01:41Z",
  "repository": "heat-sperm-portal",
  "contains_individual_level_data": false,
  "datasets": [
@@ -52,7 +52,7 @@
   {
    "file": "sensitivity.json",
    "dataset": "sensitivity",
-   "description": "Sensitivity analyses: alternative heat definitions, pollutant and covariate adjustment, pandemic-year exclusion, and the superseded analysis sample.",
+   "description": "Sensitivity analyses: alternative heat definitions, pollutant and covariate adjustment, pandemic-year exclusion, and the earlier analysis sample.",
    "data_status": "verified",
    "n_rows": 452,
    "sources": [

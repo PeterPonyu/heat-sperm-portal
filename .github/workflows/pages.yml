@@ -34,7 +34,7 @@ jobs:
       - name: Privacy check (working tree)
         run: scripts/check-no-pii.sh --worktree
 
-      - name: Numbers of the article
+      - name: Reference values
         run: python3 scripts/check-locked-numbers.py
 
       - name: Source hashes

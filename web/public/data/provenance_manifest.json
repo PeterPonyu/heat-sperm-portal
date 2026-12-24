@@ -2,7 +2,7 @@
  "schema_version": "1.0.0",
  "dataset": "provenance_manifest",
  "description": "Which script produced each figure, from which inputs, to which outputs.",
- "generated_utc": "2026-12-23T02:40:51Z",
+ "generated_utc": "2026-12-24T02:01:41Z",
  "data_status": "verified",
  "provenance": {
   "sources": [
@@ -16,7 +16,7 @@
   ]
  },
  "notes": [
-  "Scripts and input tables of the 15 figures of the article. Input tables with individual records are not public."
+  "Scripts and input tables of the 15 figures. Tables with donor records are not public."
  ],
  "confidence_definitions": {
   "HIGH": "The script writes this figure from the listed inputs.",

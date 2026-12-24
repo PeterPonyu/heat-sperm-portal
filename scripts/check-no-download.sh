@@ -9,7 +9,7 @@ fail=0
 # Hosts / path tokens that would pull analysis data or donor files.
 FORBIDDEN_RE='(huggingface\.co|hf\.co|hf-mirror|zenodo\.org|figshare\.com|osf\.io|drive\.google|docs\.google|dropbox\.com|spermdata|ncbi\.nlm\.nih\.gov/geo|eutils\.ncbi|cdn-lfs|xethub\.hf\.co|openalex\.org/download)'
 
-# Gate scripts name the banned hosts so they can reject them.
+# Scripts that contain the list of hosts.
 ALLOWLIST=(
   "scripts/check-no-download.sh"
   "scripts/check-no-pii.sh"

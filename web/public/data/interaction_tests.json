@@ -2,7 +2,7 @@
  "schema_version": "1.0.0",
  "dataset": "interaction_tests",
  "description": "Cohort-by-exposure interaction tests quantifying between-cohort heterogeneity.",
- "generated_utc": "2026-08-20T15:23:33Z",
+ "generated_utc": "2026-12-24T02:01:41Z",
  "data_status": "verified",
  "provenance": {
   "sources": [

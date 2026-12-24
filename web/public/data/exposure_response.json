@@ -2,7 +2,7 @@
  "schema_version": "1.0.0",
  "dataset": "exposure_response",
  "description": "Confirmatory exposure-response coefficients: 13 cohort-outcome combinations x 4 spermatogenic windows x 3 exposure metrics.",
- "generated_utc": "2026-08-20T15:23:33Z",
+ "generated_utc": "2026-12-24T02:01:41Z",
  "data_status": "verified",
  "provenance": {
   "sources": [

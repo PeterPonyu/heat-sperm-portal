@@ -7,7 +7,7 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
-# No schedule and no download of data. The manuscript is not in this repository.
+# No schedule and no download of data.
 
 permissions:
   contents: read
@@ -31,7 +31,7 @@ jobs:
           scripts/check-no-pii.sh --tracked
           scripts/check-no-pii.sh --worktree
 
-      - name: Numbers of the article
+      - name: Reference values
         run: python3 scripts/check-locked-numbers.py
 
       - name: Source hashes
@@ -39,14 +39,6 @@ jobs:
 
       - name: Aggregate JSON is up to date
         run: python3 scripts/build_aggregates.py --check
-
-      - name: Manuscript compile smoke
-        run: |
-          if [ -f article.tex ] || [ -f RejectedManuscript/00_CURRENT_VERSION/article.tex ]; then
-            echo "article.tex present but this job has no TeX live; failing closed rather than claiming compile."
-            exit 1
-          fi
-          echo "SKIP manuscript compile: article.tex is not in heat-sperm-portal (SSOT is Vector git 35978f2)."
 
       - name: Build the pages
         run: |

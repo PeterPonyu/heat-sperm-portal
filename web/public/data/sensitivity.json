@@ -1,8 +1,8 @@
 {
  "schema_version": "1.0.0",
  "dataset": "sensitivity",
- "description": "Sensitivity analyses: alternative heat definitions, pollutant and covariate adjustment, pandemic-year exclusion, and the superseded analysis sample.",
- "generated_utc": "2026-08-20T15:23:33Z",
+ "description": "Sensitivity analyses: alternative heat definitions, pollutant and covariate adjustment, pandemic-year exclusion, and the earlier analysis sample.",
+ "generated_utc": "2026-12-24T02:01:41Z",
  "data_status": "verified",
  "provenance": {
   "sources": [
@@ -70,7 +70,7 @@
   "m3": "Cluster-robust OLS with relative humidity added, and a heat-index variant.",
   "m4": "Cluster-robust OLS with body-mass index and education added.",
   "m5": "Cluster-robust OLS, donor-level clustering, outcome standardised within cohort.",
-  "m6": "Cluster-robust OLS on the earlier, non-canonical harmonised table; retained to show how much the result depends on the analysis sample definition."
+  "m6": "Cluster-robust OLS on the earlier harmonised table."
  },
  "rows": [
   {
@@ -8114,7 +8114,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.3366,
    "se_sd": 0.0403,
    "p_value": 7.242088654014012e-17,
@@ -8143,7 +8143,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.4593,
    "se_sd": 0.0559,
    "p_value": 2.0079959792624541e-16,
@@ -8172,7 +8172,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0262,
    "se_sd": 0.0033,
    "p_value": 2.9561237067527654e-15,
@@ -8201,7 +8201,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0121,
    "se_sd": 0.0017,
    "p_value": 1.024027479043155e-12,
@@ -8230,7 +8230,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0133,
    "se_sd": 0.0019,
    "p_value": 1.880168349144856e-12,
@@ -8259,7 +8259,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0079,
    "se_sd": 0.0011,
    "p_value": 3.465543198882768e-12,
@@ -8288,7 +8288,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0163,
    "se_sd": 0.0023,
    "p_value": 3.6524758449516556e-12,
@@ -8317,7 +8317,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0116,
    "se_sd": 0.0017,
    "p_value": 1.014749901224154e-11,
@@ -8346,7 +8346,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0153,
    "se_sd": 0.0022,
    "p_value": 1.1131817822767295e-11,
@@ -8375,7 +8375,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0258,
    "se_sd": 0.0039,
    "p_value": 3.3403578876804916e-11,
@@ -8404,7 +8404,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0121,
    "se_sd": 0.0018,
    "p_value": 3.440731369451396e-11,
@@ -8433,7 +8433,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.2438,
    "se_sd": 0.0385,
    "p_value": 2.4792158380403527e-10,
@@ -8462,7 +8462,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0137,
    "se_sd": 0.0022,
    "p_value": 2.659669110829366e-10,
@@ -8491,7 +8491,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0214,
    "se_sd": 0.0034,
    "p_value": 2.7627054787397174e-10,
@@ -8520,7 +8520,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0133,
    "se_sd": 0.0022,
    "p_value": 6.222677718094941e-10,
@@ -8549,7 +8549,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0057,
    "se_sd": 0.0009,
    "p_value": 7.641236919984166e-10,
@@ -8578,7 +8578,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0161,
    "se_sd": 0.0028,
    "p_value": 7.347267503484351e-09,
@@ -8607,7 +8607,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0111,
    "se_sd": 0.002,
    "p_value": 1.3488687980161434e-08,
@@ -8636,7 +8636,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0128,
    "se_sd": 0.0023,
    "p_value": 4.068698811948389e-08,
@@ -8665,7 +8665,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.1266,
    "se_sd": 0.0232,
    "p_value": 4.660270107554415e-08,
@@ -8694,7 +8694,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0057,
    "se_sd": 0.0011,
    "p_value": 5.6166353029190805e-08,
@@ -8723,7 +8723,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0076,
    "se_sd": 0.0015,
    "p_value": 3.8527406381114064e-07,
@@ -8752,7 +8752,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0137,
    "se_sd": 0.0027,
    "p_value": 5.620620508514726e-07,
@@ -8781,7 +8781,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0173,
    "se_sd": 0.0036,
    "p_value": 2.0999631002283704e-06,
@@ -8810,7 +8810,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0043,
    "se_sd": 0.0009,
    "p_value": 3.129301825550288e-06,
@@ -8839,7 +8839,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0191,
    "se_sd": 0.0041,
    "p_value": 3.5267864036405125e-06,
@@ -8868,7 +8868,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0141,
    "se_sd": 0.0031,
    "p_value": 5.782015863543106e-06,
@@ -8897,7 +8897,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0077,
    "se_sd": 0.0017,
    "p_value": 6.512562911803423e-06,
@@ -8926,7 +8926,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0057,
    "se_sd": 0.0013,
    "p_value": 7.660909258099724e-06,
@@ -8955,7 +8955,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0111,
    "se_sd": 0.0025,
    "p_value": 8.016394315088622e-06,
@@ -8984,7 +8984,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.1189,
    "se_sd": 0.0268,
    "p_value": 8.830305945930342e-06,
@@ -9013,7 +9013,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.1102,
    "se_sd": 0.0249,
    "p_value": 9.869548186240802e-06,
@@ -9042,7 +9042,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.1563,
    "se_sd": 0.0359,
    "p_value": 1.316872408078996e-05,
@@ -9071,7 +9071,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0101,
    "se_sd": 0.0024,
    "p_value": 2.24709014980752e-05,
@@ -9100,7 +9100,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.103,
    "se_sd": 0.0247,
    "p_value": 3.057979699086175e-05,
@@ -9129,7 +9129,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.1179,
    "se_sd": 0.0286,
    "p_value": 3.688450446915016e-05,
@@ -9158,7 +9158,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0081,
    "se_sd": 0.002,
    "p_value": 4.305172361762031e-05,
@@ -9187,7 +9187,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0827,
    "se_sd": 0.0215,
    "p_value": 0.00012187353221721644,
@@ -9216,7 +9216,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0176,
    "se_sd": 0.0047,
    "p_value": 0.00019378736442558718,
@@ -9245,7 +9245,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0085,
    "se_sd": 0.0023,
    "p_value": 0.00019794891358448417,
@@ -9274,7 +9274,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0256,
    "se_sd": 0.0072,
    "p_value": 0.00036796344034092276,
@@ -9303,7 +9303,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0066,
    "se_sd": 0.0019,
    "p_value": 0.0004263592449183232,
@@ -9332,7 +9332,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.1302,
    "se_sd": 0.0382,
    "p_value": 0.0006449411375312853,
@@ -9361,7 +9361,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0711,
    "se_sd": 0.021,
    "p_value": 0.0006992395813245547,
@@ -9390,7 +9390,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0079,
    "se_sd": 0.0024,
    "p_value": 0.0008539017766258336,
@@ -9419,7 +9419,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0149,
    "se_sd": 0.0045,
    "p_value": 0.0008814510010272053,
@@ -9448,7 +9448,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0678,
    "se_sd": 0.0205,
    "p_value": 0.0009711165774226862,
@@ -9477,7 +9477,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0079,
    "se_sd": 0.0024,
    "p_value": 0.0010624501729498508,
@@ -9506,7 +9506,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0036,
    "se_sd": 0.0011,
    "p_value": 0.0012252958808423927,
@@ -9535,7 +9535,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0054,
    "se_sd": 0.0017,
    "p_value": 0.0015044076848705445,
@@ -9564,7 +9564,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0066,
    "se_sd": 0.0021,
    "p_value": 0.0017384389639001582,
@@ -9593,7 +9593,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.012,
    "se_sd": 0.0039,
    "p_value": 0.0019860246937587413,
@@ -9622,7 +9622,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0107,
    "se_sd": 0.0035,
    "p_value": 0.0019960921619977486,
@@ -9651,7 +9651,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0714,
    "se_sd": 0.0237,
    "p_value": 0.002560062707220305,
@@ -9680,7 +9680,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0055,
    "se_sd": 0.0019,
    "p_value": 0.0031376001064694005,
@@ -9709,7 +9709,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0111,
    "se_sd": 0.004,
    "p_value": 0.006139577039920326,
@@ -9738,7 +9738,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0074,
    "se_sd": 0.0028,
    "p_value": 0.0076235516117411995,
@@ -9767,7 +9767,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0059,
    "se_sd": 0.0023,
    "p_value": 0.009305601382303796,
@@ -9796,7 +9796,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.055,
    "se_sd": 0.0211,
    "p_value": 0.00936058107036207,
@@ -9825,7 +9825,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.092,
    "se_sd": 0.0356,
    "p_value": 0.00971769716345873,
@@ -9854,7 +9854,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0025,
    "se_sd": 0.001,
    "p_value": 0.009842043743504976,
@@ -9883,7 +9883,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0084,
    "se_sd": 0.0033,
    "p_value": 0.01104672035393325,
@@ -9912,7 +9912,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.005,
    "se_sd": 0.002,
    "p_value": 0.01258830744878088,
@@ -9941,7 +9941,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0535,
    "se_sd": 0.0215,
    "p_value": 0.012935645532157774,
@@ -9970,7 +9970,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0085,
    "se_sd": 0.0035,
    "p_value": 0.014391382900509321,
@@ -9999,7 +9999,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0565,
    "se_sd": 0.0234,
    "p_value": 0.015587745762112151,
@@ -10028,7 +10028,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0054,
    "se_sd": 0.0022,
    "p_value": 0.016731130977166324,
@@ -10057,7 +10057,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0707,
    "se_sd": 0.0296,
    "p_value": 0.016916049390085452,
@@ -10086,7 +10086,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0027,
    "se_sd": 0.0011,
    "p_value": 0.017219629978589675,
@@ -10115,7 +10115,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0105,
    "se_sd": 0.0045,
    "p_value": 0.02048612761274094,
@@ -10144,7 +10144,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.004,
    "se_sd": 0.0018,
    "p_value": 0.024048365472960215,
@@ -10173,7 +10173,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.021,
    "se_sd": 0.0094,
    "p_value": 0.025454523309118116,
@@ -10202,7 +10202,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.01,
    "se_sd": 0.0045,
    "p_value": 0.02667925863904327,
@@ -10231,7 +10231,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0041,
    "se_sd": 0.0019,
    "p_value": 0.02839106423455443,
@@ -10260,7 +10260,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0051,
    "se_sd": 0.0024,
    "p_value": 0.031450969440463036,
@@ -10289,7 +10289,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0741,
    "se_sd": 0.0345,
    "p_value": 0.03166068656447419,
@@ -10318,7 +10318,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0046,
    "se_sd": 0.0022,
    "p_value": 0.03266135577266295,
@@ -10347,7 +10347,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0586,
    "se_sd": 0.0279,
    "p_value": 0.0354135597518622,
@@ -10376,7 +10376,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0032,
    "se_sd": 0.0015,
    "p_value": 0.03603905686003357,
@@ -10405,7 +10405,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0059,
    "se_sd": 0.0028,
    "p_value": 0.036530629173132795,
@@ -10434,7 +10434,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0125,
    "se_sd": 0.006,
    "p_value": 0.03712183821199696,
@@ -10463,7 +10463,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0041,
    "se_sd": 0.002,
    "p_value": 0.040090319745768974,
@@ -10492,7 +10492,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0046,
    "se_sd": 0.0022,
    "p_value": 0.040210280463087465,
@@ -10521,7 +10521,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0714,
    "se_sd": 0.0351,
    "p_value": 0.04191549168212066,
@@ -10550,7 +10550,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0113,
    "se_sd": 0.0056,
    "p_value": 0.04554109843756483,
@@ -10579,7 +10579,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0047,
    "se_sd": 0.0024,
    "p_value": 0.046441701681060155,
@@ -10608,7 +10608,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0599,
    "se_sd": 0.0309,
    "p_value": 0.0527214554867405,
@@ -10637,7 +10637,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0392,
    "se_sd": 0.0204,
    "p_value": 0.05450691035230998,
@@ -10666,7 +10666,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0501,
    "se_sd": 0.0261,
    "p_value": 0.0551645128779417,
@@ -10695,7 +10695,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0047,
    "se_sd": 0.0025,
    "p_value": 0.05656107424834195,
@@ -10724,7 +10724,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0019,
    "se_sd": 0.001,
    "p_value": 0.05670992882762343,
@@ -10753,7 +10753,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0056,
    "se_sd": 0.003,
    "p_value": 0.05878426959136913,
@@ -10782,7 +10782,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0035,
    "se_sd": 0.0019,
    "p_value": 0.0604454350889821,
@@ -10811,7 +10811,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0842,
    "se_sd": 0.0449,
    "p_value": 0.06084742292275974,
@@ -10840,7 +10840,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0018,
    "se_sd": 0.001,
    "p_value": 0.06329436560425118,
@@ -10869,7 +10869,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0022,
    "se_sd": 0.0012,
    "p_value": 0.06504748460143935,
@@ -10898,7 +10898,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0431,
    "se_sd": 0.0235,
    "p_value": 0.06697245335427268,
@@ -10927,7 +10927,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0033,
    "se_sd": 0.0018,
    "p_value": 0.06758773077143657,
@@ -10956,7 +10956,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0092,
    "se_sd": 0.005,
    "p_value": 0.06781945807422211,
@@ -10985,7 +10985,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0035,
    "se_sd": 0.0019,
    "p_value": 0.0707665528656335,
@@ -11014,7 +11014,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0078,
    "se_sd": 0.0044,
    "p_value": 0.07320391446917182,
@@ -11043,7 +11043,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0026,
    "se_sd": 0.0014,
    "p_value": 0.07349417989854255,
@@ -11072,7 +11072,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0038,
    "se_sd": 0.0022,
    "p_value": 0.07558844098000003,
@@ -11101,7 +11101,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0021,
    "se_sd": 0.0012,
    "p_value": 0.07842722823444559,
@@ -11130,7 +11130,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0139,
    "se_sd": 0.0079,
    "p_value": 0.08104498512889231,
@@ -11159,7 +11159,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0037,
    "se_sd": 0.0022,
    "p_value": 0.08179513128743188,
@@ -11188,7 +11188,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0034,
    "se_sd": 0.0019,
    "p_value": 0.08313280201274793,
@@ -11217,7 +11217,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.004,
    "se_sd": 0.0024,
    "p_value": 0.08593960740977573,
@@ -11246,7 +11246,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0078,
    "se_sd": 0.0047,
    "p_value": 0.0994698438569579,
@@ -11275,7 +11275,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0486,
    "se_sd": 0.0304,
    "p_value": 0.10990732661587134,
@@ -11304,7 +11304,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0132,
    "se_sd": 0.0083,
    "p_value": 0.11016723420115054,
@@ -11333,7 +11333,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0473,
    "se_sd": 0.0299,
    "p_value": 0.11314697358179535,
@@ -11362,7 +11362,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0372,
    "se_sd": 0.0237,
    "p_value": 0.11656855337866333,
@@ -11391,7 +11391,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0577,
    "se_sd": 0.0369,
    "p_value": 0.1174135492565084,
@@ -11420,7 +11420,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0013,
    "se_sd": 0.0009,
    "p_value": 0.12763626915548262,
@@ -11449,7 +11449,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0033,
    "se_sd": 0.0022,
    "p_value": 0.133184301702153,
@@ -11478,7 +11478,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0358,
    "se_sd": 0.0249,
    "p_value": 0.14961530888256033,
@@ -11507,7 +11507,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0034,
    "se_sd": 0.0024,
    "p_value": 0.15305987095312712,
@@ -11536,7 +11536,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0049,
    "se_sd": 0.0034,
    "p_value": 0.15545978494421933,
@@ -11565,7 +11565,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0037,
    "se_sd": 0.0027,
    "p_value": 0.15761274707819706,
@@ -11594,7 +11594,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0326,
    "se_sd": 0.0232,
    "p_value": 0.15856368463800907,
@@ -11623,7 +11623,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0029,
    "se_sd": 0.0021,
    "p_value": 0.16041365176555533,
@@ -11652,7 +11652,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0018,
    "se_sd": 0.0014,
    "p_value": 0.1921107455558454,
@@ -11681,7 +11681,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0039,
    "se_sd": 0.003,
    "p_value": 0.193297130565951,
@@ -11710,7 +11710,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0033,
    "se_sd": 0.0026,
    "p_value": 0.2081563370882551,
@@ -11739,7 +11739,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0027,
    "se_sd": 0.0021,
    "p_value": 0.21084704495224948,
@@ -11768,7 +11768,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.002,
    "se_sd": 0.0017,
    "p_value": 0.22124341824682514,
@@ -11797,7 +11797,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0293,
    "se_sd": 0.0242,
    "p_value": 0.22579364329328688,
@@ -11826,7 +11826,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.003,
    "se_sd": 0.0025,
    "p_value": 0.24065885644313467,
@@ -11855,7 +11855,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0025,
    "se_sd": 0.0021,
    "p_value": 0.2510566763228331,
@@ -11884,7 +11884,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0068,
    "se_sd": 0.006,
    "p_value": 0.25610247372837525,
@@ -11913,7 +11913,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0022,
    "se_sd": 0.002,
    "p_value": 0.25826757918390086,
@@ -11942,7 +11942,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0231,
    "se_sd": 0.0205,
    "p_value": 0.259060155918578,
@@ -11971,7 +11971,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0339,
    "se_sd": 0.0308,
    "p_value": 0.27090175952727535,
@@ -12000,7 +12000,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0269,
    "se_sd": 0.025,
    "p_value": 0.28145754570359516,
@@ -12029,7 +12029,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0011,
    "se_sd": 0.0011,
    "p_value": 0.2957001065854056,
@@ -12058,7 +12058,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0261,
    "se_sd": 0.0251,
    "p_value": 0.2983753460683378,
@@ -12087,7 +12087,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0024,
    "se_sd": 0.0024,
    "p_value": 0.3179010254654121,
@@ -12116,7 +12116,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0317,
    "se_sd": 0.0318,
    "p_value": 0.3185328667339121,
@@ -12145,7 +12145,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0035,
    "se_sd": 0.0035,
    "p_value": 0.32207609202381704,
@@ -12174,7 +12174,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0088,
    "se_sd": 0.0089,
    "p_value": 0.3249099160716401,
@@ -12203,7 +12203,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0037,
    "se_sd": 0.004,
    "p_value": 0.34388705008211484,
@@ -12232,7 +12232,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0085,
    "se_sd": 0.0091,
    "p_value": 0.348559523618753,
@@ -12261,7 +12261,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.004,
    "se_sd": 0.0045,
    "p_value": 0.36871895184984427,
@@ -12290,7 +12290,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0011,
    "se_sd": 0.0012,
    "p_value": 0.3818482702680831,
@@ -12319,7 +12319,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.001,
    "se_sd": 0.0012,
    "p_value": 0.42901747417385994,
@@ -12348,7 +12348,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0014,
    "se_sd": 0.0018,
    "p_value": 0.4328916700724501,
@@ -12377,7 +12377,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0199,
    "se_sd": 0.0259,
    "p_value": 0.44200081197576435,
@@ -12406,7 +12406,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0043,
    "se_sd": 0.0058,
    "p_value": 0.46387813799495425,
@@ -12435,7 +12435,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0045,
    "se_sd": 0.0062,
    "p_value": 0.46485708205598997,
@@ -12464,7 +12464,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0012,
    "se_sd": 0.0017,
    "p_value": 0.4784108771787956,
@@ -12493,7 +12493,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0021,
    "se_sd": 0.003,
    "p_value": 0.47989704051420556,
@@ -12522,7 +12522,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.014,
    "se_sd": 0.0206,
    "p_value": 0.4954298156897896,
@@ -12551,7 +12551,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0018,
    "se_sd": 0.0027,
    "p_value": 0.5044776623217686,
@@ -12580,7 +12580,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0009,
    "se_sd": 0.0014,
    "p_value": 0.5108246742510045,
@@ -12609,7 +12609,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0011,
    "se_sd": 0.0017,
    "p_value": 0.5147058837921946,
@@ -12638,7 +12638,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0013,
    "se_sd": 0.002,
    "p_value": 0.5173456964703864,
@@ -12667,7 +12667,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.017,
    "se_sd": 0.0268,
    "p_value": 0.5273437197057308,
@@ -12696,7 +12696,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.002,
    "se_sd": 0.0032,
    "p_value": 0.5381380689637831,
@@ -12725,7 +12725,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0008,
    "se_sd": 0.0014,
    "p_value": 0.5725241830858114,
@@ -12754,7 +12754,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.013,
    "se_sd": 0.0233,
    "p_value": 0.575493936027446,
@@ -12783,7 +12783,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0019,
    "se_sd": 0.0034,
    "p_value": 0.5867811112646696,
@@ -12812,7 +12812,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0025,
    "se_sd": 0.0046,
    "p_value": 0.5895291500355602,
@@ -12841,7 +12841,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0022,
    "se_sd": 0.0041,
    "p_value": 0.6018777149919103,
@@ -12870,7 +12870,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0008,
    "se_sd": 0.0016,
    "p_value": 0.6058950225307498,
@@ -12899,7 +12899,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0132,
    "se_sd": 0.0259,
    "p_value": 0.6115323634360701,
@@ -12928,7 +12928,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0067,
    "se_sd": 0.0139,
    "p_value": 0.6298719992672746,
@@ -12957,7 +12957,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0029,
    "se_sd": 0.0063,
    "p_value": 0.6403864678484601,
@@ -12986,7 +12986,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0143,
    "se_sd": 0.0312,
    "p_value": 0.6472855509835755,
@@ -13015,7 +13015,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0008,
    "se_sd": 0.0019,
    "p_value": 0.66903815333788,
@@ -13044,7 +13044,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0011,
    "se_sd": 0.0026,
    "p_value": 0.6808409066998025,
@@ -13073,7 +13073,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0011,
    "se_sd": 0.0028,
    "p_value": 0.6852280083286642,
@@ -13102,7 +13102,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0025,
    "se_sd": 0.0066,
    "p_value": 0.7049928418418787,
@@ -13131,7 +13131,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0008,
    "se_sd": 0.002,
    "p_value": 0.7058616186227706,
@@ -13160,7 +13160,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0085,
    "se_sd": 0.0228,
    "p_value": 0.7091020445948459,
@@ -13189,7 +13189,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0026,
    "se_sd": 0.0071,
    "p_value": 0.7147917830343916,
@@ -13218,7 +13218,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0011,
    "se_sd": 0.003,
    "p_value": 0.7226566986093055,
@@ -13247,7 +13247,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0012,
    "se_sd": 0.0033,
    "p_value": 0.7259025026222597,
@@ -13276,7 +13276,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0008,
    "se_sd": 0.0024,
    "p_value": 0.7353456896233652,
@@ -13305,7 +13305,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0013,
    "se_sd": 0.004,
    "p_value": 0.7496711917803289,
@@ -13334,7 +13334,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0004,
    "se_sd": 0.0014,
    "p_value": 0.7509863733570121,
@@ -13363,7 +13363,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0005,
    "se_sd": 0.0017,
    "p_value": 0.7568554970136637,
@@ -13392,7 +13392,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0066,
    "se_sd": 0.0228,
    "p_value": 0.7727043000619598,
@@ -13421,7 +13421,7 @@
     70,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0005,
    "se_sd": 0.0019,
    "p_value": 0.8091305373240465,
@@ -13450,7 +13450,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0005,
    "se_sd": 0.0026,
    "p_value": 0.8335231544409888,
@@ -13479,7 +13479,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0008,
    "se_sd": 0.0042,
    "p_value": 0.8429975773175791,
@@ -13508,7 +13508,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0006,
    "se_sd": 0.0035,
    "p_value": 0.8642401261811237,
@@ -13537,7 +13537,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0002,
    "se_sd": 0.001,
    "p_value": 0.8790253619174737,
@@ -13566,7 +13566,7 @@
     15,
     69
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0003,
    "se_sd": 0.0032,
    "p_value": 0.9198722929868214,
@@ -13595,7 +13595,7 @@
     0,
     90
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": 0.0001,
    "se_sd": 0.0011,
    "p_value": 0.9588365330547695,
@@ -13624,7 +13624,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0016,
    "se_sd": 0.0382,
    "p_value": 0.9659173331166948,
@@ -13653,7 +13653,7 @@
     0,
     9
    ],
-   "variant": "earlier full harmonised-table family (superseded by the canonical family)",
+   "variant": "earlier sample (full harmonised table)",
    "beta_sd": -0.0001,
    "se_sd": 0.0036,
    "p_value": 0.982970073297113,

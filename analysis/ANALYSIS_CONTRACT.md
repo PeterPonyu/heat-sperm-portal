@@ -1,8 +1,6 @@
-# Analysis contract
+# Definitions
 
-This file records the codes and model text that `scripts/build_aggregates.py` copies into the aggregate JSON. It is a dictionary, not a results paper. Numbers live only in `results/aggregate_source/` and the derived JSON.
-
-Upstream definitions are the analysis-host scripts (exposure-window builder and the confirmatory model). If those scripts change, update this file and the Python vocabularies together.
+Codes and model descriptions used by `scripts/build_aggregates.py` for the aggregate JSON.
 
 ## Outcomes
 
@@ -22,7 +20,7 @@ Upstream definitions are the analysis-host scripts (exposure-window builder and 
 
 ## Windows
 
-Days before ejaculation, inclusive, matching the upstream `WINDOWS` dict.
+Days before ejaculation, inclusive.
 
 | Code | Label | Phase | Days |
 | --- | --- | --- | --- |
@@ -44,25 +42,25 @@ Days before ejaculation, inclusive, matching the upstream `WINDOWS` dict.
 | `hw2` / `hw3` / `hw4` | Heatwave days at the named duration, Tmax ≥35 °C | per +1 day | count |
 | `ht35_w0_90` / `ht32_w0_90` / `ht30_w0_90` | Days at threshold in the 0–90 d window | per +10 days | count |
 
-## Confirmatory family
+## Main analysis
 
 Thirteen cohort–outcome combinations × four windows × three exposure metrics = **156 tests** (Wuhan and Chongqing).
 
-Model text interned as `models.m1` in `exposure_response.json`:
+Model text in `models.m1` of `exposure_response.json`:
 
 > Ordinary least squares on the within-cohort standardised outcome, with donor-level cluster-robust standard errors; covariates: donor age, abstinence days, season (categorical) and centred calendar year. Benjamini–Hochberg FDR across the 156-test two-cohort confirmatory family.
 
-Coefficients are in within-cohort SD units. Native-unit back-conversion is attached only when `tableSY_native_unit_effects.csv` has a matching row.
+Coefficients are in within-cohort SD units. Values in native units are given for the rows of `tableSY_native_unit_effects.csv`.
 
-## Sample definitions (do not mix)
+## Sample definitions
 
-Counts are labelled by definition because they are not the same records:
+Each count states its definition:
 
-1. Harmonised source table, all records (`cohort_aggregate.json`) — sample counts only; distinct-key counts from that table are omitted.
+1. Harmonised source table, all records (`cohort_aggregate.json`), number of samples.
 2. Locked complete-parameter analysis sample (`SX_SY_provenance.json`).
 3. Confirmatory model sample (maximum *n* in the 156-test family).
 
-Wenzhou and Xiamen are supplementary. Xiamen currently has weather span only.
+Wenzhou and Xiamen are supplementary. Xiamen has weather data only.
 
 ## Sensitivity families
 
@@ -73,13 +71,13 @@ Codes in `sensitivity.json` → `families`:
 - `humidity_adjustment`
 - `covariate_adjustment`
 - `pandemic_exclusion`
-- `analysis_sample_variant` (superseded harmonised-table family)
+- `analysis_sample_variant` (earlier sample)
 
-Sensitivity rows are not in the 156-test FDR family unless the source file already carries a *q* value.
+Sensitivity analyses are separate from the 156 tests of the main analysis; *q* values are given where the source file has them.
 
 ## Interaction tests
 
-Two unreconciled sets: the primary cohort-by-exposure interaction file (sparse columns) and the supplementary interaction table (per-cohort slopes, per +10 high-temperature days). Null fields stay null.
+Two sets: the cohort-by-exposure interaction file and the supplementary interaction table (slopes per city, per +10 hot days).
 
 ## Provenance
 

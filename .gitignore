@@ -1,20 +1,18 @@
 # ---------------------------------------------------------------------------
-# Privacy hard-exclusions. See DATA_POLICY.md.
-# This file is deliberately written before `git init` so that no forbidden
-# path can ever reach the index, not even in the initial commit.
+# Excluded files. See DATA_POLICY.md.
 # ---------------------------------------------------------------------------
 
-# Spreadsheets: the upstream donor workbooks are all xlsx/xls.
+# Spreadsheets.
 *.xlsx
 *.xls
 *.xlsm
 *.xlsb
 
-# Upstream confidential source tree (identifiable donor records).
+# Source data.
 spermdata/
 **/spermdata/
 
-# Donor-level analysis tables (65,821 donor-linked rows). Never permitted here.
+# Donor-level tables.
 **/harmonized_donor_samples.csv
 **/harmonized_*_clinical.csv
 **/donor_exposure*.csv
